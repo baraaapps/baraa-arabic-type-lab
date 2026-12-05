@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر براعة للخطوط العربية — Baraa Arabic Type Lab</title>
+<style>
+  :root{
+    --navy:#0F2A43; --navy-2:#123A5C; --navy-3:#0B1F31;
+    --turq:#14B8A6; --turq-light:#5EEAD4; --turq-soft:#CCFBF1;
+    --bg:#F4F7FA; --surface:#FFFFFF; --text:#0F2A43; --muted:#5B7186;
+    --border:#DCE6EF; --danger:#DC2626; --ok:#059669;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; background:var(--bg); color:var(--text); line-height:1.7}
+  header{background:linear-gradient(135deg,var(--navy-3),var(--navy) 55%,var(--navy-2)); color:#fff; padding:28px 20px 34px; text-align:center}
+  header .logo{font-size:15px; letter-spacing:.5px; color:var(--turq-light); font-weight:700}
+  header h1{font-size:clamp(26px,4.5vw,40px); margin:8px 0 6px; line-height:1.3}
+  header p{color:#B9D2E4; max-width:640px; margin:0 auto; font-size:15px}
+  header .badge{display:inline-block; margin-top:14px; background:rgba(20,184,166,.18); border:1px solid rgba(94,234,212,.5); color:var(--turq-light); padding:4px 14px; border-radius:999px; font-size:13px}
+  main{max-width:1180px; margin:0 auto; padding:22px 16px 60px}
+  .grid{display:grid; grid-template-columns:320px 1fr; gap:20px; align-items:start}
+  @media (max-width:900px){ .grid{grid-template-columns:1fr} }
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 2px 10px rgba(15,42,67,.05)}
+  .card h2{font-size:18px; margin-bottom:4px}
+  .card .sub{color:var(--muted); font-size:13.5px; margin-bottom:16px}
+  .pairing{display:flex; flex-direction:column; gap:10px}
+  .pairing button{text-align:right; background:#F8FAFC; border:1.5px solid var(--border); border-radius:12px; padding:11px 13px; cursor:pointer; font-family:inherit; transition:.15s}
+  .pairing button:hover{border-color:var(--turq)}
+  .pairing button.active{border-color:var(--turq); background:var(--turq-soft); box-shadow:0 0 0 2px rgba(20,184,166,.25)}
+  .pairing button b{display:block; font-size:15px}
+  .pairing button span{font-size:12.5px; color:var(--muted)}
+  .slider-row{margin-top:18px}
+  .slider-row label{display:flex; justify-content:space-between; font-size:14px; font-weight:600; margin-bottom:6px}
+  .slider-row label output{color:var(--turq); font-weight:700}
+  input[type=range]{width:100%; accent-color:var(--turq); cursor:pointer}
+  .slider-hint{font-size:12px; color:var(--muted); margin-top:2px}
+  .contrast-box{margin-top:18px; background:#F0FDFA; border:1px solid #99F6E4; border-radius:12px; padding:12px 14px; font-size:13.5px}
+  .contrast-box b{color:var(--navy)}
+  .contrast-box .ratio{font-size:22px; font-weight:800; color:var(--turq)}
+  .scale-table{width:100%; border-collapse:collapse; margin-top:8px; font-size:13px}
+  .scale-table th,.scale-table td{padding:6px 8px; border-bottom:1px solid var(--border); text-align:right}
+  .scale-table th{color:var(--muted); font-size:12px}
+  /* ===== المعاينة الحية ===== */
+  #preview{--font-heading:"Cairo","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; font-family:var(--font-body); font-size:var(--text-base,16px); line-height:var(--leading-base,1.7)}
+  #preview h1,#preview h2,#preview h3,#preview .ph{font-family:var(--font-heading)}
+  .pv-hero{background:linear-gradient(135deg,var(--navy),var(--navy-2)); color:#fff; border-radius:14px; padding:26px 22px; margin-bottom:16px}
+  .pv-hero h2{font-size:var(--text-3xl,39px); line-height:var(--leading-3xl,1.36); margin-bottom:8px}
+  .pv-hero p{font-size:var(--text-lg,20px); line-height:var(--leading-lg,1.62); color:#C7DBEC; max-width:var(--measure-lg,60ch)}
+  .pv-hero .cta{display:inline-block; margin-top:14px; background:var(--turq); color:#042F2E; font-weight:700; padding:9px 22px; border-radius:999px; font-size:var(--text-sm,12.8px); text-decoration:none}
+  .pv-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px}
+  @media (max-width:640px){ .pv-row{grid-template-columns:1fr} }
+  .pv-card{border:1px solid var(--border); border-radius:14px; overflow:hidden}
+  .pv-card .thumb{height:120px; background:linear-gradient(120deg,var(--turq-soft),#E0F2FE); display:flex; align-items:center; justify-content:center; font-size:44px}
+  .pv-card .body{padding:14px 16px}
+  .pv-card h3{font-size:var(--text-xl,25px); line-height:var(--leading-xl,1.53); margin-bottom:4px}
+  .pv-card p{font-size:var(--text-sm,12.8px); line-height:var(--leading-sm,1.87); color:var(--muted); max-width:var(--measure-sm,70ch)}
+  .pv-price{display:flex; justify-content:space-between; align-items:center; margin-top:10px}
+  .pv-price b{color:var(--turq); font-size:var(--text-lg,20px)}
+  .pv-price button{background:var(--navy); color:#fff; border:0; border-radius:8px; padding:7px 16px; font-family:inherit; font-size:var(--text-sm,12.8px); cursor:pointer}
+  .pv-form label{display:block; font-size:var(--text-sm,12.8px); font-weight:700; margin:10px 0 4px}
+  .pv-form input,.pv-form select{width:100%; border:1.5px solid var(--border); border-radius:9px; padding:9px 12px; font-family:var(--font-body); font-size:var(--text-base,16px)}
+  .pv-form input:focus,.pv-form select:focus{outline:2px solid var(--turq); border-color:var(--turq)}
+  .pv-form .submit{width:100%; margin-top:14px; background:var(--turq); color:#042F2E; border:0; border-radius:9px; padding:11px; font-family:var(--font-heading); font-weight:700; font-size:var(--text-base,16px); cursor:pointer}
+  table.pv-table{width:100%; border-collapse:collapse; font-size:var(--text-sm,12.8px); line-height:var(--leading-sm,1.87)}
+  table.pv-table th,table.pv-table td{padding:8px 10px; border-bottom:1px solid var(--border); text-align:right}
+  table.pv-table th{background:#F8FAFC; font-family:var(--font-heading); font-size:var(--text-base,16px)}
+  .tag{display:inline-block; background:var(--turq-soft); color:#0F766E; border-radius:999px; padding:1px 10px; font-size:12px; font-weight:700}
+  .pv-article h3{font-size:var(--text-2xl,31px); line-height:var(--leading-2xl,1.44); margin-bottom:8px}
+  .pv-article p{font-size:var(--text-base,16px); line-height:var(--leading-base,1.7); color:#334155; max-width:var(--measure-base,65ch)}
+  .pv-article .meta{font-size:var(--text-xs,10.24px); color:var(--muted); margin-bottom:8px}
+  .section-title{font-size:19px; margin:26px 0 12px; display:flex; align-items:center; gap:8px}
+  .section-title::after{content:""; flex:1; height:1px; background:var(--border)}
+  /* ===== لوحة التصدير ===== */
+  .tabs{display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap}
+  .tabs button{border:1.5px solid var(--border); background:#F8FAFC; border-radius:999px; padding:7px 18px; font-family:inherit; font-size:14px; cursor:pointer}
+  .tabs button.active{background:var(--navy); color:#fff; border-color:var(--navy)}
+  pre.export{background:var(--navy-3); color:#D6F5EF; border-radius:12px; padding:16px; overflow:auto; direction:ltr; text-align:left; font-size:12.5px; line-height:1.6; max-height:380px; white-space:pre}
+  .copy-btn{margin-top:12px; background:var(--turq); color:#042F2E; border:0; border-radius:9px; padding:10px 22px; font-family:inherit; font-weight:700; font-size:14px; cursor:pointer}
+  .copy-btn.done{background:var(--ok); color:#fff}
+  footer{text-align:center; color:var(--muted); font-size:13px; padding:20px}
+  footer b{color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">براعة • BARAA</div>
+  <h1>مختبر براعة للخطوط العربية</h1>
+  <p>جرّب اقترانات الخطوط العربية في واجهات حقيقية — متجر، بطاقة منتج، نموذج، جدول بيانات، ومقال — ثم صدّر رموز التصميم جاهزة لـ Tailwind وCSS وFigma.</p>
+  <span class="badge">صفر اعتماديات • بدون تحميل خطوط • يعمل دون اتصال</span>
+</header>
+
+<main>
+  <div class="grid">
+    <aside>
+      <div class="card">
+        <h2>١ — اختر الاقتران</h2>
+        <p class="sub">ستة اقترانات منسّقة بعناية للاستخدامات الشائعة.</p>
+        <div class="pairing" id="pairingList"></div>
+
+        <h2 style="margin-top:22px">٢ — اضبط المقياس</h2>
+        <div class="slider-row">
+          <label>حجم الخط الأساسي <output id="baseOut">16px</output></label>
+          <input type="range" id="baseSize" min="14" max="20" step="0.5" value="16">
+          <div class="slider-hint">المسموح: 14 – 20 بكسل</div>
+        </div>
+        <div class="slider-row">
+          <label>نسبة المقياس <output id="ratioOut">1.25</output></label>
+          <input type="range" id="scaleRatio" min="1.1" max="1.5" step="0.01" value="1.25">
+          <div class="slider-hint">المسموح: 1.1 – 1.5</div>
+        </div>
+        <div class="slider-row">
+          <label>ارتفاع السطر <output id="lhOut">1.7</output></label>
+          <input type="range" id="lineHeight" min="1.2" max="2.2" step="0.05" value="1.7">
+          <div class="slider-hint">المسموح: 1.2 – 2.2</div>
+        </div>
+
+        <div class="contrast-box" id="contrastBox"></div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <h2>مقياس الطباعة</h2>
+        <p class="sub">كل خطوة = السابقة × نسبة المقياس.</p>
+        <table class="scale-table">
+          <thead><tr><th>الحجم</th><th>بكسل</th><th>السطر</th><th>أقصى طول</th></tr></thead>
+          <tbody id="scaleBody"></tbody>
+        </table>
+      </div>
+    </aside>
+
+    <section>
+      <h2 class="section-title">المعاينة الحية — واجهات حقيقية</h2>
+      <div id="preview">
+        <div class="pv-hero">
+          <h2>تسوّق بأسلوبٍ يليق بك</h2>
+          <p>تشكيلة مختارة بعناية من المنتجات الأصلية، مع توصيل سريع ودفع آمن — تجربة تسوق عربية من البداية إلى النهاية.</p>
+          <a class="cta" href="#">تسوّق الآن ←</a>
+        </div>
+
+        <div class="pv-row">
+          <div class="pv-card">
+            <div class="thumb">👜</div>
+            <div class="body">
+              <h3>حقيبة جلد طبيعي</h3>
+              <p>حقيبة يد مصنوعة من جلد طبيعي فاخر، بتصميم عملي وأنيق يناسب الاستخدام اليومي والمناسبات.</p>
+              <div class="pv-price"><b>349 ر.س</b><button>أضف للسلة</button></div>
+            </div>
+          </div>
+          <form class="pv-form card" style="box-shadow:none" onsubmit="return false">
+            <h3 style="font-size:var(--text-xl,25px)">إنشاء حساب</h3>
+            <label>الاسم الكامل</label>
+            <input type="text" value="سارة أحمد" readonly>
+            <label>البريد الإلكتروني</label>
+            <input type="email" value="sara@example.com" readonly>
+            <label>المدينة</label>
+            <select><option>الرياض</option><option>جدة</option><option>مكة المكرمة</option></select>
+            <button class="submit" type="button">سجّل الآن</button>
+          </form>
+        </div>
+
+        <div class="pv-row">
+          <div class="card" style="box-shadow:none">
+            <h3 style="font-size:var(--text-xl,25px); margin-bottom:10px">أحدث الطلبات</h3>
+            <table class="pv-table">
+              <thead><tr><th>الطلب</th><th>العميل</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+              <tbody>
+                <tr><td>#1024</td><td>محمد العتيبي</td><td>349 ر.س</td><td><span class="tag">مكتمل</span></td></tr>
+                <tr><td>#1025</td><td>نورة القحطاني</td><td>129 ر.س</td><td><span class="tag">قيد التجهيز</span></td></tr>
+                <tr><td>#1026</td><td>خالد الشمري</td><td>520 ر.س</td><td><span class="tag">مكتمل</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <article class="pv-article card" style="box-shadow:none">
+            <div class="meta">مقال • ٥ دقائق قراءة • ٥ ديسمبر ٢٠٢٦</div>
+            <h3>لماذا تفشل معظم المتاجر العربية في الطباعة؟</h3>
+            <p>الطباعة العربية ليست مجرد اختيار خط جميل؛ إنها نظام كامل من الأحجام وارتفاعات الأسطر وأطوال الأسطر. عندما يكون السطر طويلًا جدًا أو ضيقًا جدًا، تتعب العين ويغادر القارئ — حتى لو كان المحتوى ممتازًا. المقياس المتناسق يحوّل التخمين إلى قرار مبني على قواعد واضحة.</p>
+          </article>
+        </div>
+      </div>
+
+      <h2 class="section-title">التصدير — رموز جاهزة للاستخدام</h2>
+      <div class="card">
+        <div class="tabs" id="exportTabs">
+          <button data-tab="tailwind" class="active">Tailwind config</button>
+          <button data-tab="css">CSS variables</button>
+          <button data-tab="figma">Figma JSON</button>
+        </div>
+        <pre class="export" id="exportOut"></pre>
+        <button class="copy-btn" id="copyBtn">نسخ إلى الحافظة</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>صُنع بواسطة <b>براعة (Baraa)</b> — مختبر الخطوط العربية • MIT License • 2026</footer>
+
+<script>
+/* محرك الرموز — نفس منطق src/index.js (صفر اعتماديات، بلا شبكة) */
+const PAIRINGS = [
+  {id:'cairo-modern', name:{ar:'القاهرة الحديثة',en:'Modern Cairo'}, headingFont:'Cairo', bodyFont:'IBM Plex Sans Arabic', baseSize:16, scaleRatio:1.25, lineHeight:1.7, use:{ar:'صفحات هبوط',en:'Landing pages'}},
+  {id:'tajawal-store', name:{ar:'تجوال المتجر',en:'Tajawal Store'}, headingFont:'Tajawal', bodyFont:'Tajawal', baseSize:16, scaleRatio:1.2, lineHeight:1.7, use:{ar:'متاجر إلكترونية',en:'E-commerce stores'}},
+  {id:'plex-dashboard', name:{ar:'بلكس الاحترافية',en:'Plex Professional'}, headingFont:'IBM Plex Sans Arabic', bodyFont:'IBM Plex Sans Arabic', baseSize:15, scaleRatio:1.2, lineHeight:1.6, use:{ar:'لوحات تحكم',en:'Dashboards'}},
+  {id:'kufi-news', name:{ar:'كوفي الأخبار',en:'Kufi News'}, headingFont:'Noto Kufi Arabic', bodyFont:'Tajawal', baseSize:17, scaleRatio:1.25, lineHeight:1.75, use:{ar:'مواقع إخبارية',en:'News sites'}},
+  {id:'cairo-corporate', name:{ar:'القاهرة المؤسسية',en:'Corporate Cairo'}, headingFont:'Cairo', bodyFont:'Tajawal', baseSize:16, scaleRatio:1.333, lineHeight:1.7, use:{ar:'مواقع شركات',en:'Corporate websites'}},
+  {id:'amiri-article', name:{ar:'أميري المقالات',en:'Amiri Articles'}, headingFont:'Amiri', bodyFont:'IBM Plex Sans Arabic', baseSize:18, scaleRatio:1.25, lineHeight:1.8, use:{ar:'مقالات ومدونات',en:'Articles & blogs'}}
+];
+const STEPS = ['xs','sm','base','lg','xl','2xl','3xl'];
+const EXP = {xs:-2, sm:-1, base:0, lg:1, xl:2, '2xl':3, '3xl':4};
+const LHF = {xs:1.15, sm:1.1, base:1, lg:0.95, xl:0.9, '2xl':0.85, '3xl':0.8};
+const MLL = {xs:75, sm:70, base:65, lg:60, xl:55, '2xl':50, '3xl':45};
+const STACK = '"Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif';
+const r2 = n => Math.round(n*100)/100;
+
+function validate(p){
+  if(!p.headingFont || !p.bodyFont) throw new Error('خط العناوين وخط النص مطلوبان.');
+  if(p.baseSize < 14 || p.baseSize > 20) throw new Error('حجم الخط الأساسي يجب أن يكون بين 14 و 20 بكسل.');
+  if(p.scaleRatio < 1.1 || p.scaleRatio > 1.5) throw new Error('نسبة المقياس يجب أن تكون بين 1.1 و 1.5.');
+  if(p.lineHeight < 1.2 || p.lineHeight > 2.2) throw new Error('ارتفاع السطر يجب أن يكون بين 1.2 و 2.2.');
+}
+function scale(p){
+  validate(p);
+  const out = {};
+  for(const s of STEPS) out[s] = {size: r2(p.baseSize * Math.pow(p.scaleRatio, EXP[s])), lineHeight: Math.max(1, r2(p.lineHeight * LHF[s])), maxLineLengthCh: MLL[s]};
+  return out;
+}
+function tailwind(p){
+  const s = scale(p);
+  const lines = ['module.exports = {','  theme: {','    extend: {','      fontFamily: {',
+    `        heading: ['${p.headingFont}', 'Segoe UI', 'Tahoma', 'Noto Sans Arabic', 'sans-serif'],`,
+    `        body: ['${p.bodyFont}', 'Segoe UI', 'Tahoma', 'Noto Sans Arabic', 'sans-serif'],`,
+    '      },','      fontSize: {'];
+  for(const step of STEPS) lines.push(`        '${step}': ['${s[step].size}px', { lineHeight: '${s[step].lineHeight}' }],`);
+  lines.push('      },','    },','  },','};');
+  return lines.join('\n');
+}
+function cssVars(p){
+  const s = scale(p);
+  const lines = [':root {', `  --font-heading: "${p.headingFont}", ${STACK};`, `  --font-body: "${p.bodyFont}", ${STACK};`];
+  for(const step of STEPS) lines.push(`  --text-${step}: ${s[step].size}px;`, `  --leading-${step}: ${s[step].lineHeight};`, `  --measure-${step}: ${s[step].maxLineLengthCh}ch;`);
+  lines.push('}');
+  return lines.join('\n');
+}
+function figma(p){
+  const s = scale(p);
+  const variables = {}; const hv = [], bv = []; let n = 0;
+  const add = (col, name, value, type) => {
+    const id = 'VariableID:' + (++n);
+    variables[id] = {name, type, resolvedType: type === 'STRING' ? 'STRING' : 'FLOAT', valuesByMode: {'1:0': value}};
+    (col === 'headings' ? hv : bv).push(id);
+  };
+  add('headings','font-family/heading', p.headingFont, 'STRING');
+  add('body','font-family/body', p.bodyFont, 'STRING');
+  for(const step of STEPS){
+    const col = ['base','sm','xs'].includes(step) ? 'body' : 'headings';
+    add(col, 'font-size/'+step, s[step].size, 'FLOAT');
+    add(col, 'line-height/'+step, s[step].lineHeight, 'FLOAT');
+  }
+  return {collections:[
+    {id:'CollectionID:1', name:'Typography/Headings', modes:[{modeId:'1:0', name:'Default'}], variableIds:hv},
+    {id:'CollectionID:2', name:'Typography/Body', modes:[{modeId:'1:0', name:'Default'}], variableIds:bv}], variables};
+}
+function hexRgb(hex){ const c = hex.replace('#',''); return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)]; }
+function lum(hex){
+  const rgb = hexRgb(hex).map(v => { const c = v/255; return c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); });
+  return 0.2126*rgb[0] + 0.7152*rgb[1] + 0.0722*rgb[2];
+}
+function contrastRatio(fg, bg){
+  const l1 = lum(fg), l2 = lum(bg);
+  const hi = Math.max(l1,l2), lo = Math.min(l1,l2);
+  return r2((hi+0.05)/(lo+0.05));
+}
+
+/* حالة التطبيق */
+let current = {...PAIRINGS[0]};
+let activeTab = 'tailwind';
+const $ = id => document.getElementById(id);
+const preview = $('preview');
+
+function renderPairingList(){
+  $('pairingList').innerHTML = PAIRINGS.map(p =>
+    `<button data-id="${p.id}" class="${p.id === current.id ? 'active' : ''}"><b>${p.name.ar} — ${p.name.en}</b><span>${p.headingFont} / ${p.bodyFont} • ${p.use.ar}</span></button>`
+  ).join('');
+  document.querySelectorAll('#pairingList button').forEach(b => b.addEventListener('click', () => {
+    current = {...PAIRINGS.find(p => p.id === b.dataset.id)};
+    syncSliders(); render();
+  }));
+}
+function syncSliders(){
+  $('baseSize').value = current.baseSize;
+  $('scaleRatio').value = current.scaleRatio;
+  $('lineHeight').value = current.lineHeight;
+}
+function render(){
+  try { validate(current); } catch(e){ alert(e.message); return; }
+  $('baseOut').textContent = current.baseSize + 'px';
+  $('ratioOut').textContent = current.scaleRatio;
+  $('lhOut').textContent = current.lineHeight;
+  const s = scale(current);
+  // تطبيق المتغيرات على المعاينة
+  preview.style.setProperty('--font-heading', `"${current.headingFont}", ${STACK}`);
+  preview.style.setProperty('--font-body', `"${current.bodyFont}", ${STACK}`);
+  for(const step of STEPS){
+    preview.style.setProperty('--text-' + step, s[step].size + 'px');
+    preview.style.setProperty('--leading-' + step, s[step].lineHeight);
+    preview.style.setProperty('--measure-' + step, s[step].maxLineLengthCh + 'ch');
+  }
+  // جدول المقياس
+  $('scaleBody').innerHTML = STEPS.map(step =>
+    `<tr><td>${step}</td><td>${s[step].size}px</td><td>${s[step].lineHeight}</td><td>${s[step].maxLineLengthCh}ch</td></tr>`
+  ).join('');
+  // التباين
+  const ratio = contrastRatio('#0F2A43', '#FFFFFF');
+  const note = ratio >= 7 ? 'ممتاز: يطابق AAA للنص العادي.' : ratio >= 4.5 ? 'جيّد: يطابق AA للنص العادي.' : 'ضعيف: لا يطابق المعايير.';
+  $('contrastBox').innerHTML = `<b>تباين كحلي براعة على أبيض</b><br><span class="ratio">${ratio}:1</span> — ${note}<br><span style="color:var(--muted)">نص base الموصى به: سطر ${s.base.lineHeight} وأقصى طول ${s.base.maxLineLengthCh} حرفًا.</span>`;
+  // التصدير
+  renderExport();
+  renderPairingList();
+}
+function renderExport(){
+  const out = activeTab === 'tailwind' ? tailwind(current)
+    : activeTab === 'css' ? cssVars(current)
+    : JSON.stringify(figma(current), null, 2);
+  $('exportOut').textContent = out;
+}
+document.querySelectorAll('#exportTabs button').forEach(b => b.addEventListener('click', () => {
+  activeTab = b.dataset.tab;
+  document.querySelectorAll('#exportTabs button').forEach(x => x.classList.toggle('active', x === b));
+  renderExport();
+}));
+$('copyBtn').addEventListener('click', async () => {
+  const text = $('exportOut').textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  const btn = $('copyBtn');
+  btn.textContent = 'تم النسخ ✓'; btn.classList.add('done');
+  setTimeout(() => { btn.textContent = 'نسخ إلى الحافظة'; btn.classList.remove('done'); }, 1800);
+});
+['baseSize','scaleRatio','lineHeight'].forEach(id => $(id).addEventListener('input', e => {
+  current.id = 'custom';
+  current.baseSize = parseFloat($('baseSize').value);
+  current.scaleRatio = parseFloat($('scaleRatio').value);
+  current.lineHeight = parseFloat($('lineHeight').value);
+  render();
+}));
+render();
+</script>
+</body>
+</html>

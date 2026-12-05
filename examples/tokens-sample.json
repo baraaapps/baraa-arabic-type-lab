@@ -1,0 +1,292 @@
+{
+  "pairing": {
+    "id": "cairo-modern",
+    "name": {
+      "ar": "القاهرة الحديثة",
+      "en": "Modern Cairo"
+    },
+    "headingFont": "Cairo",
+    "bodyFont": "IBM Plex Sans Arabic",
+    "baseSize": 16,
+    "scaleRatio": 1.25,
+    "lineHeight": 1.7,
+    "use": {
+      "ar": "صفحات هبوط",
+      "en": "Landing pages"
+    }
+  },
+  "tokens": {
+    "meta": {
+      "name": "baraa-arabic-type-lab",
+      "version": "1.0.0",
+      "headingFont": "Cairo",
+      "bodyFont": "IBM Plex Sans Arabic",
+      "baseSize": 16,
+      "scaleRatio": 1.25,
+      "lineHeight": 1.7
+    },
+    "scale": {
+      "xs": {
+        "size": 10.24,
+        "lineHeight": 1.95,
+        "maxLineLengthCh": 75
+      },
+      "sm": {
+        "size": 12.8,
+        "lineHeight": 1.87,
+        "maxLineLengthCh": 70
+      },
+      "base": {
+        "size": 16,
+        "lineHeight": 1.7,
+        "maxLineLengthCh": 65
+      },
+      "lg": {
+        "size": 20,
+        "lineHeight": 1.62,
+        "maxLineLengthCh": 60
+      },
+      "xl": {
+        "size": 25,
+        "lineHeight": 1.53,
+        "maxLineLengthCh": 55
+      },
+      "2xl": {
+        "size": 31.25,
+        "lineHeight": 1.44,
+        "maxLineLengthCh": 50
+      },
+      "3xl": {
+        "size": 39.06,
+        "lineHeight": 1.36,
+        "maxLineLengthCh": 45
+      }
+    },
+    "fontFamily": {
+      "heading": "\"Cairo\", \"Segoe UI\", Tahoma, \"Noto Sans Arabic\", \"Geeza Pro\", sans-serif",
+      "body": "\"IBM Plex Sans Arabic\", \"Segoe UI\", Tahoma, \"Noto Sans Arabic\", \"Geeza Pro\", sans-serif"
+    },
+    "readability": {
+      "xs": {
+        "size": 10.24,
+        "recommendedLineHeight": 1.95,
+        "maxLineLengthCh": 75
+      },
+      "sm": {
+        "size": 12.8,
+        "recommendedLineHeight": 1.87,
+        "maxLineLengthCh": 70
+      },
+      "base": {
+        "size": 16,
+        "recommendedLineHeight": 1.7,
+        "maxLineLengthCh": 65
+      },
+      "lg": {
+        "size": 20,
+        "recommendedLineHeight": 1.62,
+        "maxLineLengthCh": 60
+      },
+      "xl": {
+        "size": 25,
+        "recommendedLineHeight": 1.53,
+        "maxLineLengthCh": 55
+      },
+      "2xl": {
+        "size": 31.25,
+        "recommendedLineHeight": 1.44,
+        "maxLineLengthCh": 50
+      },
+      "3xl": {
+        "size": 39.06,
+        "recommendedLineHeight": 1.36,
+        "maxLineLengthCh": 45
+      }
+    }
+  },
+  "tailwindConfig": "module.exports = {\n  theme: {\n    extend: {\n      fontFamily: {\n        heading: ['Cairo', 'Segoe UI', 'Tahoma', 'Noto Sans Arabic', 'sans-serif'],\n        body: ['IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', 'Noto Sans Arabic', 'sans-serif'],\n      },\n      fontSize: {\n        'xs': ['10.24px', { lineHeight: '1.95' }],\n        'sm': ['12.8px', { lineHeight: '1.87' }],\n        'base': ['16px', { lineHeight: '1.7' }],\n        'lg': ['20px', { lineHeight: '1.62' }],\n        'xl': ['25px', { lineHeight: '1.53' }],\n        '2xl': ['31.25px', { lineHeight: '1.44' }],\n        '3xl': ['39.06px', { lineHeight: '1.36' }],\n      },\n    },\n  },\n};",
+  "cssVariables": ":root {\n  --font-heading: \"Cairo\", \"Segoe UI\", Tahoma, \"Noto Sans Arabic\", \"Geeza Pro\", sans-serif;\n  --font-body: \"IBM Plex Sans Arabic\", \"Segoe UI\", Tahoma, \"Noto Sans Arabic\", \"Geeza Pro\", sans-serif;\n  --text-xs: 10.24px;\n  --leading-xs: 1.95;\n  --measure-xs: 75ch;\n  --text-sm: 12.8px;\n  --leading-sm: 1.87;\n  --measure-sm: 70ch;\n  --text-base: 16px;\n  --leading-base: 1.7;\n  --measure-base: 65ch;\n  --text-lg: 20px;\n  --leading-lg: 1.62;\n  --measure-lg: 60ch;\n  --text-xl: 25px;\n  --leading-xl: 1.53;\n  --measure-xl: 55ch;\n  --text-2xl: 31.25px;\n  --leading-2xl: 1.44;\n  --measure-2xl: 50ch;\n  --text-3xl: 39.06px;\n  --leading-3xl: 1.36;\n  --measure-3xl: 45ch;\n}",
+  "figmaVariables": {
+    "collections": [
+      {
+        "id": "CollectionID:1",
+        "name": "Typography/Headings",
+        "modes": [
+          {
+            "modeId": "1:0",
+            "name": "Default"
+          }
+        ],
+        "variableIds": [
+          "VariableID:1",
+          "VariableID:9",
+          "VariableID:10",
+          "VariableID:11",
+          "VariableID:12",
+          "VariableID:13",
+          "VariableID:14",
+          "VariableID:15",
+          "VariableID:16"
+        ]
+      },
+      {
+        "id": "CollectionID:2",
+        "name": "Typography/Body",
+        "modes": [
+          {
+            "modeId": "1:0",
+            "name": "Default"
+          }
+        ],
+        "variableIds": [
+          "VariableID:2",
+          "VariableID:3",
+          "VariableID:4",
+          "VariableID:5",
+          "VariableID:6",
+          "VariableID:7",
+          "VariableID:8"
+        ]
+      }
+    ],
+    "variables": {
+      "VariableID:1": {
+        "name": "font-family/heading",
+        "type": "STRING",
+        "resolvedType": "STRING",
+        "valuesByMode": {
+          "1:0": "Cairo"
+        }
+      },
+      "VariableID:2": {
+        "name": "font-family/body",
+        "type": "STRING",
+        "resolvedType": "STRING",
+        "valuesByMode": {
+          "1:0": "IBM Plex Sans Arabic"
+        }
+      },
+      "VariableID:3": {
+        "name": "font-size/xs",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 10.24
+        }
+      },
+      "VariableID:4": {
+        "name": "line-height/xs",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 1.95
+        }
+      },
+      "VariableID:5": {
+        "name": "font-size/sm",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 12.8
+        }
+      },
+      "VariableID:6": {
+        "name": "line-height/sm",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 1.87
+        }
+      },
+      "VariableID:7": {
+        "name": "font-size/base",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 16
+        }
+      },
+      "VariableID:8": {
+        "name": "line-height/base",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 1.7
+        }
+      },
+      "VariableID:9": {
+        "name": "font-size/lg",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 20
+        }
+      },
+      "VariableID:10": {
+        "name": "line-height/lg",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 1.62
+        }
+      },
+      "VariableID:11": {
+        "name": "font-size/xl",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 25
+        }
+      },
+      "VariableID:12": {
+        "name": "line-height/xl",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 1.53
+        }
+      },
+      "VariableID:13": {
+        "name": "font-size/2xl",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 31.25
+        }
+      },
+      "VariableID:14": {
+        "name": "line-height/2xl",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 1.44
+        }
+      },
+      "VariableID:15": {
+        "name": "font-size/3xl",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 39.06
+        }
+      },
+      "VariableID:16": {
+        "name": "line-height/3xl",
+        "type": "FLOAT",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "1:0": 1.36
+        }
+      }
+    }
+  },
+  "contrast": {
+    "foreground": "#0F2A43",
+    "background": "#FFFFFF",
+    "ratio": 14.66,
+    "aa": true,
+    "aaLarge": true,
+    "aaa": true,
+    "note": "ممتاز: يطابق AAA للنص العادي."
+  }
+}

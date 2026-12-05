@@ -1,0 +1,1 @@
+{"authors":[{"name":"Baraa (براعة)"}],"autoload":{"psr-4":{"Baraa\\TypeLab\\":"src/"}},"description":"Baraa Arabic Type Lab — جرّب اقترانات الخطوط العربية في واجهات حقيقية وصدّر رموز تصميم جاهزة.","license":"MIT","name":"baraa/arabic-type-lab","require":{"php":">=8.0"},"scripts":{"example":"php examples/php-example.php","test":"php tests/run.php"},"type":"library"}
